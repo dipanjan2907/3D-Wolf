@@ -1,17 +1,23 @@
 import { useThree } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
+import { OrbitControls, useGLTF } from "@react-three/drei";
 const Wolf = () => {
+  //
+
   useThree(({ camera, scene, gl }) => {
-    console.log(camera.position);
+    camera.position.z = 0.7;
   });
+
+  const model = useGLTF("/models/dog.drc.glb");
 
   return (
     <>
-      <mesh>
-        <meshBasicMaterial color={"yellow"}></meshBasicMaterial>
-        <boxGeometry args={[1, 1, 1]} />
-      </mesh>
-      <OrbitControls></OrbitControls>
+      <primitive
+        object={model.scene}
+        position={[0.1, -0.5, 0]}
+        rotation={[0, Math.PI / 4, 0]}
+      />
+      <directionalLight position={[0, 5, 5]} color={0xffffff} intensity={10} />
+      <OrbitControls />
     </>
   );
 };
