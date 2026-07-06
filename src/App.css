@@ -8,6 +8,113 @@ body,
 html,
 #root {
   width: 100%;
-  height: 100%;
   background-color: rgb(41, 39, 39);
+  color: aliceblue;
+}
+main {
+  position: relative;
+  min-height: 300vh;
+}
+
+.canvas {
+  inset: 0;
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  background-blend-mode: luminosity;
+}
+#section2,
+#section3 {
+  inset: 0;
+  min-height: 100vh;
+  z-index: 20;
+}
+
+#canvas-elem::after {
+  content: "";
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/background-xl.png"), url("/background-1440.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: all 0.4s linear;
+}
+
+#section1 {
+  z-index: 2;
+  inset: 0;
+  min-height: 90vh;
+  z-index: 2;
+  svg {
+    margin-top: 30px;
+  }
+}
+
+#section2 {
+  position: relative;
+  .titles {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .title {
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    margin: 0 0 0 5rem;
+    display: flex;
+    opacity: 0.35; /* Base opacity when nothing is hovered */
+    h1 {
+      font-size: 7rem;
+      letter-spacing: -0.05em;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0;
+    }
+  }
+
+  .titles:hover .title {
+    opacity: 0.1;
+    filter: blur(2px);
+  }
+
+  .titles .title:hover {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1.02) translateX(10px);
+    cursor: pointer;
+  }
+}
+.preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.05);
+  transition:
+    opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.preview img.show {
+  opacity: 0.65;
+  transform: scale(1);
 }
